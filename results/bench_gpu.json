@@ -1,0 +1,137 @@
+{
+  "label": "gpu-laptop",
+  "seed": 0,
+  "settings": {
+    "steps": 20,
+    "warmup": 3,
+    "repeats": 3,
+    "batch": 4,
+    "seq_len": 256,
+    "round_scale": 1.0,
+    "max_batch": 64,
+    "tl_steps": 5,
+    "tinyllama": true,
+    "quick": false,
+    "random_init": false
+  },
+  "config_hash": "ca1e61300edc",
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_cores_logical": 16,
+    "cpu_cores_physical": 10,
+    "ram_gb": 16.8,
+    "device_used": "cuda",
+    "transformers": "5.20.2",
+    "peft": "0.21.3",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "vram_gb": 6.4,
+    "cuda": "12.8"
+  },
+  "gpt2": {
+    "loads": true,
+    "load_seconds": 2.49,
+    "parameters": 124439808,
+    "sample": "The weather today is very good, and we're going to be able to get some good weather"
+  },
+  "adapter_rank8": {
+    "rank": 8,
+    "params": 442368,
+    "file_mb_fp16": 0.891
+  },
+  "ranks": [
+    {
+      "rank": 4,
+      "trainable_params": 221184,
+      "sec_per_step_mean": 0.1563,
+      "sec_per_step_repeats": [
+        0.1549,
+        0.1339,
+        0.1802
+      ],
+      "peak_gpu_mb": 2176,
+      "peak_process_ram_mb": 2478
+    },
+    {
+      "rank": 8,
+      "trainable_params": 442368,
+      "sec_per_step_mean": 0.1663,
+      "sec_per_step_repeats": [
+        0.1543,
+        0.1746,
+        0.1701
+      ],
+      "peak_gpu_mb": 2179,
+      "peak_process_ram_mb": 2539
+    },
+    {
+      "rank": 16,
+      "trainable_params": 884736,
+      "sec_per_step_mean": 0.14,
+      "sec_per_step_repeats": [
+        0.1419,
+        0.1405,
+        0.1377
+      ],
+      "peak_gpu_mb": 2186,
+      "peak_process_ram_mb": 2503
+    }
+  ],
+  "largest_batch": {
+    "largest_micro_batch": 32,
+    "seq_len": 256,
+    "note": "out of memory at batch 64"
+  },
+  "local_rounds": {
+    "L": {
+      "rank": 16,
+      "steps_run": 100,
+      "steps_planned": 100,
+      "round_seconds": 14.62,
+      "sec_per_step": 0.1462
+    },
+    "M": {
+      "rank": 8,
+      "steps_run": 50,
+      "steps_planned": 50,
+      "round_seconds": 6.81,
+      "sec_per_step": 0.1362
+    },
+    "S": {
+      "rank": 4,
+      "steps_run": 20,
+      "steps_planned": 20,
+      "round_seconds": 3.38,
+      "sec_per_step": 0.1692
+    }
+  },
+  "tinyllama_4bit": {
+    "loads": true,
+    "batch": 1,
+    "seq_len": 256,
+    "steps_timed": 5,
+    "ranks": [
+      {
+        "rank": 4,
+        "sec_per_step": 0.5325,
+        "peak_vram_mb": 1395,
+        "trainable_params": 563200
+      },
+      {
+        "rank": 8,
+        "sec_per_step": 0.3507,
+        "peak_vram_mb": 1402,
+        "trainable_params": 1126400
+      },
+      {
+        "rank": 16,
+        "sec_per_step": 0.3454,
+        "peak_vram_mb": 1415,
+        "trainable_params": 2252800
+      }
+    ]
+  },
+  "table": "| Model | Rank | Sec/step | Peak VRAM (GB) | Perplexity (global / worst-10%) |\n|---|---|---|---|---|\n| GPT-2 small | 4 | 0.156 | 2.18 | pending (FedAvg vs FairTune run) |\n| GPT-2 small | 8 | 0.166 | 2.18 | pending (FedAvg vs FairTune run) |\n| GPT-2 small | 16 | 0.140 | 2.19 | pending (FedAvg vs FairTune run) |\n| TinyLlama-1.1B 4-bit | 4 | 0.532 | 1.40 | pending (FedAvg vs FairTune run) |\n| TinyLlama-1.1B 4-bit | 8 | 0.351 | 1.40 | pending (FedAvg vs FairTune run) |\n| TinyLlama-1.1B 4-bit | 16 | 0.345 | 1.42 | pending (FedAvg vs FairTune run) |\n\nseed 0, config hash ca1e61300edc, device NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}
