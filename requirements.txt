@@ -1,5 +1,13 @@
+# torch: install the CUDA build from pytorch.org first (the plain pip build may be CPU-only)
+numpy
 transformers
 peft
 safetensors
 psutil
+datasets
+accelerate
+bitsandbytes
+nltk
+flwr[simulation]
+pytest
 torch
