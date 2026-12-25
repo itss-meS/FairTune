@@ -1,0 +1,108 @@
+{
+  "label": "cpu-vardh",
+  "seed": 0,
+  "settings": {
+    "steps": 20,
+    "warmup": 3,
+    "repeats": 3,
+    "batch": 4,
+    "seq_len": 256,
+    "round_scale": 1.0,
+    "max_batch": 8,
+    "tl_steps": 5,
+    "tinyllama": false,
+    "quick": false,
+    "random_init": false
+  },
+  "config_hash": "c9cbe123902f",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.16.0+cpu",
+    "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "cpu_cores_logical": 14,
+    "cpu_cores_physical": 14,
+    "ram_gb": 16.6,
+    "device_used": "cpu",
+    "transformers": "5.27.1",
+    "peft": "0.22.0"
+  },
+  "gpt2": {
+    "loads": true,
+    "load_seconds": 1.61,
+    "parameters": 124439808,
+    "sample": "The weather today is very good, and we're going to be able to get some good weather"
+  },
+  "adapter_rank8": {
+    "rank": 8,
+    "params": 442368,
+    "file_mb_fp16": 0.891
+  },
+  "ranks": [
+    {
+      "rank": 4,
+      "trainable_params": 221184,
+      "sec_per_step_mean": 2.6245,
+      "sec_per_step_repeats": [
+        2.6404,
+        2.6418,
+        2.5914
+      ],
+      "peak_gpu_mb": null,
+      "peak_process_ram_mb": 3478
+    },
+    {
+      "rank": 8,
+      "trainable_params": 442368,
+      "sec_per_step_mean": 2.7958,
+      "sec_per_step_repeats": [
+        2.7291,
+        2.8412,
+        2.8171
+      ],
+      "peak_gpu_mb": null,
+      "peak_process_ram_mb": 3488
+    },
+    {
+      "rank": 16,
+      "trainable_params": 884736,
+      "sec_per_step_mean": 2.6402,
+      "sec_per_step_repeats": [
+        2.6678,
+        2.6421,
+        2.6106
+      ],
+      "peak_gpu_mb": null,
+      "peak_process_ram_mb": 3358
+    }
+  ],
+  "largest_batch": {
+    "largest_micro_batch": 8,
+    "seq_len": 256,
+    "note": "reached probe limit 8"
+  },
+  "local_rounds": {
+    "L": {
+      "rank": 16,
+      "steps_run": 100,
+      "steps_planned": 100,
+      "round_seconds": 256.54,
+      "sec_per_step": 2.5654
+    },
+    "M": {
+      "rank": 8,
+      "steps_run": 50,
+      "steps_planned": 50,
+      "round_seconds": 133.2,
+      "sec_per_step": 2.664
+    },
+    "S": {
+      "rank": 4,
+      "steps_run": 20,
+      "steps_planned": 20,
+      "round_seconds": 54.87,
+      "sec_per_step": 2.7436
+    }
+  },
+  "table": "| Model | Rank | Sec/step | Peak VRAM (GB) | Perplexity (global / worst-10%) |\n|---|---|---|---|---|\n| GPT-2 small | 4 | 2.624 | CPU run, RAM 3.48 GB | pending (FedAvg vs FairTune run) |\n| GPT-2 small | 8 | 2.796 | CPU run, RAM 3.49 GB | pending (FedAvg vs FairTune run) |\n| GPT-2 small | 16 | 2.640 | CPU run, RAM 3.36 GB | pending (FedAvg vs FairTune run) |\n\nseed 0, config hash c9cbe123902f, device cpu"
+}
