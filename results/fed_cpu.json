@@ -1,0 +1,210 @@
+{
+  "label": "cpu-vardh",
+  "seed": 0,
+  "settings": {
+    "data": "agnews",
+    "samples": 8000,
+    "clients": 4,
+    "alpha": 0.5,
+    "min_docs": 500,
+    "rounds": 3,
+    "rank": 8,
+    "batch": 4,
+    "seq_len": 256,
+    "lr": 0.0002,
+    "steps_scale": 0.2,
+    "cap": 2.0,
+    "dropout": 0.0,
+    "test_frac": 0.15,
+    "eval_blocks": 64,
+    "methods": "fedavg,fairtune",
+    "random_init": false
+  },
+  "config_hash": "af95bf10c331",
+  "environment": {
+    "torch": "2.16.0+cpu",
+    "device_used": "cpu"
+  },
+  "clients": [
+    {
+      "tier": "M",
+      "docs": 1566,
+      "train_blocks": 272,
+      "test_blocks": 47,
+      "steps": 10,
+      "class_mix": [
+        0.057,
+        0.859,
+        0.009,
+        0.075
+      ]
+    },
+    {
+      "tier": "S",
+      "docs": 1108,
+      "train_blocks": 197,
+      "test_blocks": 34,
+      "steps": 4,
+      "class_mix": [
+        0.023,
+        0.225,
+        0.479,
+        0.273
+      ]
+    },
+    {
+      "tier": "M",
+      "docs": 2269,
+      "train_blocks": 405,
+      "test_blocks": 64,
+      "steps": 10,
+      "class_mix": [
+        0.576,
+        0.0,
+        0.227,
+        0.197
+      ]
+    },
+    {
+      "tier": "L",
+      "docs": 3057,
+      "train_blocks": 539,
+      "test_blocks": 64,
+      "steps": 20,
+      "class_mix": [
+        0.169,
+        0.158,
+        0.305,
+        0.367
+      ]
+    }
+  ],
+  "baseline": {
+    "global_ppl": 69.83479060129676,
+    "worst10_ppl": 74.48783286841183,
+    "gap_ppl": 10.012397815635978,
+    "per_client_ppl": [
+      68.27315886678939,
+      72.53668822373713,
+      64.47543505277585,
+      74.48783286841183
+    ]
+  },
+  "methods": {
+    "fedavg": {
+      "history": [
+        {
+          "global_ppl": 66.31237651289466,
+          "worst10_ppl": 70.63009595027985,
+          "gap_ppl": 9.528649218031966,
+          "per_client_ppl": [
+            65.3324018718304,
+            68.581733062196,
+            61.10144673224789,
+            70.63009595027985
+          ],
+          "round": 1
+        },
+        {
+          "global_ppl": 60.86983767873501,
+          "worst10_ppl": 64.73951390195558,
+          "gap_ppl": 8.951622867416965,
+          "per_client_ppl": [
+            60.74368426188384,
+            62.57459780671386,
+            55.78789103453861,
+            64.73951390195558
+          ],
+          "round": 2
+        },
+        {
+          "global_ppl": 55.718515424097674,
+          "worst10_ppl": 59.13241741716382,
+          "gap_ppl": 8.314172211891687,
+          "per_client_ppl": [
+            56.15425342727744,
+            57.11763145095335,
+            50.818245205272135,
+            59.13241741716382
+          ],
+          "round": 3
+        }
+      ],
+      "final": {
+        "global_ppl": 55.718515424097674,
+        "worst10_ppl": 59.13241741716382,
+        "gap_ppl": 8.314172211891687,
+        "per_client_ppl": [
+          56.15425342727744,
+          57.11763145095335,
+          50.818245205272135,
+          59.13241741716382
+        ],
+        "round": 3
+      },
+      "sec_per_step": 2.6544,
+      "local_steps": 132,
+      "peak_vram_mb": null,
+      "mean_top_weight": 0.3815,
+      "wall_seconds": 498.1
+    },
+    "fairtune": {
+      "history": [
+        {
+          "global_ppl": 66.40727146016313,
+          "worst10_ppl": 70.75773827441724,
+          "gap_ppl": 9.562434032231685,
+          "per_client_ppl": [
+            65.3768409081328,
+            68.69839225609304,
+            61.19530424218555,
+            70.75773827441724
+          ],
+          "round": 1
+        },
+        {
+          "global_ppl": 61.173288200602336,
+          "worst10_ppl": 65.10259922999631,
+          "gap_ppl": 9.020092891891238,
+          "per_client_ppl": [
+            60.99912511343234,
+            62.877889082128426,
+            56.08250633810508,
+            65.10259922999631
+          ],
+          "round": 2
+        },
+        {
+          "global_ppl": 55.93118764477996,
+          "worst10_ppl": 59.38963223263695,
+          "gap_ppl": 8.373805772015956,
+          "per_client_ppl": [
+            56.26652173812133,
+            57.40510735576818,
+            51.01582646062099,
+            59.38963223263695
+          ],
+          "round": 3
+        }
+      ],
+      "final": {
+        "global_ppl": 55.93118764477996,
+        "worst10_ppl": 59.38963223263695,
+        "gap_ppl": 8.373805772015956,
+        "per_client_ppl": [
+          56.26652173812133,
+          57.40510735576818,
+          51.01582646062099,
+          59.38963223263695
+        ],
+        "round": 3
+      },
+      "sec_per_step": 2.672,
+      "local_steps": 132,
+      "peak_vram_mb": null,
+      "mean_top_weight": 0.3815,
+      "wall_seconds": 503.0
+    }
+  },
+  "table": "| Model | Rank | Sec/step | Peak VRAM (GB) | Perplexity (global / worst-10%) |\n|---|---|---|---|---|\n| GPT-2 small (step benchmark) | 4 | 2.624 | - | - |\n| GPT-2 small (step benchmark) | 8 | 2.796 | - | - |\n| GPT-2 small (step benchmark) | 16 | 2.640 | - | - |\n| GPT-2 small, no fine-tuning | - | - | - | 69.83 / 74.49 |\n| GPT-2 small, FedAvg | 8 | 2.654 | - | 55.72 / 59.13 |\n| GPT-2 small, FairTune v0 | 8 | 2.672 | - | 55.93 / 59.39 |\n\n| Client | Tier | Docs | Train blocks | Steps/round | Baseline ppl | FedAvg ppl | FairTune v0 ppl |\n|---|---|---|---|---|---|---|---|\n| 0 | M | 1566 | 272 | 10 | 68.27 | 56.15 | 56.27 |\n| 1 | S | 1108 | 197 | 4 | 72.54 | 57.12 | 57.41 |\n| 2 | M | 2269 | 405 | 10 | 64.48 | 50.82 | 51.02 |\n| 3 | L | 3057 | 539 | 20 | 74.49 | 59.13 | 59.39 |\n\nMean weight of the largest client per round: fedavg 0.38, fairtune 0.38\nSeed 0, config hash af95bf10c331, device cpu\nBenchmark seed 0, config hash c9cbe123902f"
+}
