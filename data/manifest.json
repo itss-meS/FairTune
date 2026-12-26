@@ -1,0 +1,90 @@
+{
+  "seed": 0,
+  "seq_len": 256,
+  "test_frac": 0.15,
+  "total_tokens": 2000000,
+  "tokenizer": "gpt2",
+  "synthetic": false,
+  "clients": [
+    {
+      "id": "A",
+      "source": "wikitext",
+      "dataset": "Salesforce/wikitext",
+      "license": "CC BY-SA 4.0 (dataset card)",
+      "share": 0.5,
+      "tier": "L",
+      "tokens": 1000000,
+      "docs": 7568,
+      "blocks": 3906,
+      "train_blocks": 3321,
+      "test_blocks": 585,
+      "train_hash": "ffd48bff8becf4ce",
+      "test_hash": "a10e7ca8797270bd"
+    },
+    {
+      "id": "B",
+      "source": "agnews",
+      "dataset": "fancyzhx/ag_news",
+      "license": "not stated on the dataset card",
+      "share": 0.2,
+      "tier": "M",
+      "tokens": 400000,
+      "docs": 7252,
+      "blocks": 1562,
+      "train_blocks": 1328,
+      "test_blocks": 234,
+      "train_hash": "052f96fa42288edf",
+      "test_hash": "0e39547443930103"
+    },
+    {
+      "id": "C",
+      "source": "imdb",
+      "dataset": "stanfordnlp/imdb",
+      "license": "listed as other on the dataset card",
+      "share": 0.15,
+      "tier": "M",
+      "tokens": 300000,
+      "docs": 995,
+      "blocks": 1171,
+      "train_blocks": 996,
+      "test_blocks": 175,
+      "train_hash": "bf2c920dc4ff3e2f",
+      "test_hash": "6958247c26fef741"
+    },
+    {
+      "id": "D",
+      "source": "yelp",
+      "dataset": "Yelp/yelp_review_full",
+      "license": "Yelp dataset agreement, check its terms",
+      "share": 0.1,
+      "tier": "S",
+      "tokens": 200000,
+      "docs": 1144,
+      "blocks": 781,
+      "train_blocks": 664,
+      "test_blocks": 117,
+      "train_hash": "94162a9ca6700cdd",
+      "test_hash": "4d4fc1df1280505d"
+    },
+    {
+      "id": "E",
+      "source": "gutenberg",
+      "dataset": "sedthh/gutenberg_english",
+      "license": "MIT on the card; Project Gutenberg books, some may be copyrighted outside the US",
+      "share": 0.05,
+      "tier": "S",
+      "tokens": 100000,
+      "docs": 12,
+      "blocks": 390,
+      "train_blocks": 332,
+      "test_blocks": 58,
+      "train_hash": "05f8a954b79bc87f",
+      "test_hash": "43d7205f5fccab00"
+    }
+  ],
+  "mixed": {
+    "blocks_per_client": 58,
+    "total_blocks": 290,
+    "hash": "79a6375289dfd0ba"
+  }
+}

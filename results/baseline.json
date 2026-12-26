@@ -1,0 +1,26 @@
+{
+  "seed": 0,
+  "config_hash": "bde079b88bdc",
+  "settings": {
+    "data": "data",
+    "eval_blocks": 128,
+    "random_init": false,
+    "manifest_mixed": "79a6375289dfd0ba"
+  },
+  "perplexity": {
+    "A": 54.84630847070117,
+    "B": 69.88405706426565,
+    "C": 42.80600570449718,
+    "D": 40.7573065190871,
+    "E": 774.2707071997182,
+    "mixed": 88.91554761272056
+  },
+  "test_blocks": {
+    "A": 128,
+    "B": 128,
+    "C": 128,
+    "D": 117,
+    "E": 58
+  },
+  "table": "| Client | Source | Test blocks | Plain GPT-2 perplexity |\n|---|---|---|---|\n| A | wikitext | 128 | 54.85 |\n| B | agnews | 128 | 69.88 |\n| C | imdb | 128 | 42.81 |\n| D | yelp | 117 | 40.76 |\n| E | gutenberg | 58 | 774.27 |\n| Mixed | all five, 58 blocks each | 290 | 88.92 |\n\nSeed 0, config hash bde079b88bdc"
+}

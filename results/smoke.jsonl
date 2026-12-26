@@ -1,0 +1,3 @@
+{"t": 1798170861.934, "event": "run_start", "hash": "0858cc0a5629", "seed": 0, "code": "3a83475", "settings": {"engine": "flower", "rounds": 2, "steps_scale": 0.1, "rank": 8, "batch": 4, "random_init": false}}
+{"t": 1798170900.222, "event": "round", "hash": "0858cc0a5629", "seed": 0, "code": "3a83475", "round": 1, "loss_before": 4.095804055178442, "loss_after": 4.075322586544737, "clients": 5, "steps_done": 24, "examples": 6641}
+{"t": 1798170910.514, "event": "round", "hash": "0858cc0a5629", "seed": 0, "code": "3a83475", "round": 2, "loss_before": 4.088441025759664, "loss_after": 4.0553122015847585, "clients": 5, "steps_done": 24, "examples": 6641}
