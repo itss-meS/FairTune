@@ -1,4 +1,4 @@
-import hashlib, itertools, json, os, random
+import hashlib, itertools, json, os, random, re
 
 import numpy as np
 import torch
@@ -37,6 +37,12 @@ def nltk_books():
     for fid in gutenberg.fileids(): yield gutenberg.raw(fid)
 
 
+def unwrap(t):
+    t = t.replace("\r\n", "\n").replace("\r", "\n")
+    paras = [" ".join(p.split()) for p in re.split(r"\n{3,}", t)]
+    return "\n\n".join(p for p in paras if p)
+
+
 def iter_texts(name, seed):
     rng = random.Random(seed); cfg = SOURCES[name]
     try:
@@ -50,7 +56,7 @@ def iter_texts(name, seed):
         for t in raw:
             if cfg.get("slice"):
                 for _ in range(cfg["slices"]):
-                    s = rng.randrange(0, max(1, len(t) - cfg["slice"])); yield t[s:s + cfg["slice"]]
+                    s = rng.randrange(0, max(1, len(t) - cfg["slice"])); yield unwrap(t[s:s + cfg["slice"]])
                 continue
             t = t.strip()
             if t and not (name == "wikitext" and t.startswith("=")): yield t
